@@ -1,0 +1,220 @@
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #142d25;
+  font-family: -apple-system, BlinkMacSystemFont, "Arial", sans-serif;
+  touch-action: none;
+  user-select: none;
+}
+
+#game {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #83c9a0;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.brand {
+  color: white;
+  font-size: 20px;
+  font-weight: 1000;
+  letter-spacing: 1px;
+  text-shadow: 0 3px 8px #17402b66;
+}
+
+.brand span, .game-logo span {
+  color: #ffe28a;
+}
+
+.stats {
+  display: flex;
+  gap: 8px;
+}
+
+.stat {
+  background: #173c2bdc;
+  color: white;
+  border: 1px solid #ffffff33;
+  border-radius: 14px;
+  padding: 9px 12px;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  box-shadow: 0 4px 12px #163d2944;
+  font-size: 15px;
+}
+
+.level-label {
+  position: absolute;
+  top: max(76px, calc(env(safe-area-inset-top) + 65px));
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffffdd;
+  color: #24543a;
+  padding: 7px 16px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  text-align: center;
+  background: linear-gradient(#143d2b99, #143d2bd9);
+  color: white;
+}
+
+.hidden {
+  display: none;
+}
+
+.game-logo {
+  font-size: 38px;
+  font-weight: 1000;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.mascot {
+  font-size: 95px;
+  margin: 10px 0;
+  filter: drop-shadow(0 12px 8px #0004);
+  animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+.overlay h1 {
+  font-size: 25px;
+  margin: 12px 0 5px;
+}
+
+.overlay p {
+  color: #e2f2e6;
+  font-size: 14px;
+  margin: 5px 0 25px;
+}
+
+button {
+  border: 0;
+  border-radius: 17px;
+  padding: 17px 35px;
+  min-width: 210px;
+  color: #173b29;
+  background: linear-gradient(135deg, #ffeaa2, #ffc84f);
+  font-size: 18px;
+  font-weight: 900;
+  box-shadow: 0 7px 0 #bd842b, 0 12px 25px #0003;
+  cursor: pointer;
+}
+
+button:active {
+  transform: translateY(4px);
+  box-shadow: 0 3px 0 #bd842b;
+}
+
+button span {
+  margin-right: 10px;
+}
+
+.overlay small {
+  margin-top: 25px;
+  color: #e0efe3;
+  font-size: 12px;
+}
+
+.result-icon {
+  font-size: 75px;
+  margin-bottom: 10px;
+}
+
+.result-box {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0 30px;
+}
+
+.result-box div {
+  min-width: 110px;
+  padding: 18px;
+  border-radius: 16px;
+  background: #ffffff20;
+  border: 1px solid #ffffff33;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.result-box span {
+  font-size: 13px;
+  color: #d9eddf;
+}
+
+.result-box b {
+  font-size: 26px;
+  color: #ffe28a;
+}
+
+.controls-hint {
+  position: absolute;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  background: #173d2bbd;
+  border-radius: 30px;
+  padding: 11px 20px;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.controls-hint span {
+  font-size: 17px;
+  padding: 0 7px;
+  color: #ffe28a;
+}
+
+@media (max-height: 650px) {
+  .mascot { font-size: 65px; margin: 0; }
+  .game-logo { font-size: 30px; }
+  .overlay h1 { font-size: 20px; }
+}
